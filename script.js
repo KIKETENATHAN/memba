@@ -55,3 +55,41 @@ involvementModal.addEventListener('click', event => {
   if (event.target === involvementModal && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) involvementModal.close();
 });
 involvementModal.addEventListener('close', () => involvementTrigger.focus());
+const paymentForm = document.querySelector('#stk-form');
+const paymentOptions = document.querySelector('.involvement-options');
+const phoneInput = document.querySelector('#payment-phone');
+const paymentStatus = document.querySelector('#payment-status');
+document.querySelectorAll('[data-payment]').forEach(button => {
+  button.addEventListener('click', () => {
+    paymentOptions.hidden = true;
+    paymentForm.hidden = false;
+    document.querySelector('#payment-title').textContent = button.dataset.payment;
+    paymentStatus.textContent = '';
+    phoneInput.focus();
+  });
+});
+document.querySelector('.payment-back').addEventListener('click', () => {
+  paymentForm.hidden = true;
+  paymentOptions.hidden = false;
+  paymentOptions.querySelector('button').focus();
+});
+phoneInput.addEventListener('input', () => phoneInput.setCustomValidity(''));
+paymentForm.addEventListener('submit', event => {
+  event.preventDefault();
+  let phone = phoneInput.value.replace(/[\s()+-]/g, '');
+  if (/^0[17]\d{8}$/.test(phone)) phone = '254' + phone.slice(1);
+  if (/^[17]\d{8}$/.test(phone)) phone = '254' + phone;
+  if (!/^254[17]\d{8}$/.test(phone)) {
+    phoneInput.setCustomValidity('Enter a valid Kenyan M-Pesa number, such as 0712 345 678.');
+    phoneInput.reportValidity();
+    return;
+  }
+  paymentStatus.textContent = 'Payments are not connected yet. No STK push has been sent and your number has not been stored.';
+});
+involvementModal.addEventListener('close', () => {
+  paymentForm.reset();
+  phoneInput.setCustomValidity('');
+  paymentStatus.textContent = '';
+  paymentForm.hidden = true;
+  paymentOptions.hidden = false;
+});
