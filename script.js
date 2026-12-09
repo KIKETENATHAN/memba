@@ -35,20 +35,6 @@ document.addEventListener('visibilitychange', schedule);
 reducedMotion.addEventListener('change', schedule);
 schedule();
 
-const joinForm = document.querySelector('#join-form');
-joinForm.addEventListener('submit', event => {
-  event.preventDefault();
-  if (!joinForm.reportValidity()) return;
-  const values = new FormData(joinForm);
-  const body = ['Name: ' + values.get('name'), 'Phone: ' + values.get('phone'), 'Ward: ' + values.get('ward'), 'How I would like to help: ' + values.get('help'), 'What should change first: ' + values.get('change'), '', 'I agree that the campaign may contact me using these details.'].join('\n');
-  window.location.href = 'mailto:imemba05@gmail.com?subject=' + encodeURIComponent('Join the journey — Memba Ibrahim') + '&body=' + encodeURIComponent(body);
-  document.querySelector('#form-status').textContent = 'Your email draft is ready in your email app. Review it and send it to complete your submission. You can also email imemba05@gmail.com directly.';
-});
-const publicUrl = 'https://kiketenathan.github.io/memba/';
-const facebookMessage = 'Our county. Our voice. Our turn. Read what we stand for, then tell us what we have missed. Vihiga Moja, Sauti Moja. #KhuchendeHalala';
-document.querySelector('#share-facebook').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(publicUrl) + '&quote=' + encodeURIComponent(facebookMessage);
-document.querySelector('#share-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent('Mulembe. See my plan for Vihiga and tell me what your ward needs: ' + publicUrl);
-
 const messageCard = document.querySelector('.message-card');
 if (messageCard && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const messageObserver = new IntersectionObserver(entries => {
@@ -59,3 +45,13 @@ if (messageCard && 'IntersectionObserver' in window && !window.matchMedia('(pref
   }, { threshold: 0.15 });
   messageObserver.observe(messageCard);
 }
+
+const involvementModal = document.querySelector('#involvement-modal');
+const involvementTrigger = document.querySelector('#open-involvement');
+involvementTrigger.addEventListener('click', () => involvementModal.showModal());
+involvementModal.querySelector('.modal-close').addEventListener('click', () => involvementModal.close());
+involvementModal.addEventListener('click', event => {
+  const bounds = involvementModal.getBoundingClientRect();
+  if (event.target === involvementModal && (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom)) involvementModal.close();
+});
+involvementModal.addEventListener('close', () => involvementTrigger.focus());
