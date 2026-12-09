@@ -48,3 +48,14 @@ const publicUrl = 'https://kiketenathan.github.io/memba/';
 const facebookMessage = 'Our county. Our voice. Our turn. Read what we stand for, then tell us what we have missed. Vihiga Moja, Sauti Moja. #KhuchendeHalala';
 document.querySelector('#share-facebook').href = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(publicUrl) + '&quote=' + encodeURIComponent(facebookMessage);
 document.querySelector('#share-whatsapp').href = 'https://wa.me/?text=' + encodeURIComponent('Mulembe. See my plan for Vihiga and tell me what your ward needs: ' + publicUrl);
+
+const messageCard = document.querySelector('.message-card');
+if (messageCard && 'IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const messageObserver = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) {
+      messageCard.classList.add('message-entering');
+      messageObserver.disconnect();
+    }
+  }, { threshold: 0.15 });
+  messageObserver.observe(messageCard);
+}
