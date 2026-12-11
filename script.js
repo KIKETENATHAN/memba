@@ -115,3 +115,24 @@ document.querySelector('#volunteer-form').addEventListener('submit', async event
  if(!response.ok)throw Error('Submission unavailable. Please try again or contact the campaign.');form.reset();document.querySelector('#volunteer-status').textContent='Thank you. Your volunteer details have been received.';
  }catch(e){document.querySelector('#volunteer-status').textContent=e.message;}finally{submit.disabled=false;}
 });
+
+const portraitRegion=document.querySelector('.portrait-slideshow');
+let portraitIndex=0,portraitTimer,portraitPaused=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function displayPortrait(){
+ const pictures=[...portraitRegion.querySelectorAll('.portrait-grid a')];
+ portraitIndex=(portraitIndex+Math.max(1,pictures.length))%Math.max(1,pictures.length);
+ pictures.forEach((a,i)=>a.hidden=i!==portraitIndex);
+ document.querySelector('#portrait-position').textContent=pictures.length?(portraitIndex+1)+' / '+pictures.length:'No portraits available';
+ portraitRegion.querySelectorAll('button').forEach(b=>b.disabled=pictures.length<2);
+}
+function portraitSchedule(){clearInterval(portraitTimer);if(!portraitPaused&&!document.hidden)portraitTimer=setInterval(()=>{portraitIndex++;displayPortrait();},5000);}
+portraitRegion.querySelector('[data-portrait="previous"]').onclick=()=>{portraitIndex--;displayPortrait();portraitSchedule();};
+portraitRegion.querySelector('[data-portrait="next"]').onclick=()=>{portraitIndex++;displayPortrait();portraitSchedule();};
+const portraitPause=portraitRegion.querySelector('[data-portrait="pause"]');
+portraitPause.textContent=portraitPaused?'Play':'Pause';
+portraitPause.onclick=()=>{portraitPaused=!portraitPaused;portraitPause.textContent=portraitPaused?'Play':'Pause';portraitSchedule();};
+portraitRegion.addEventListener('focusin',()=>clearInterval(portraitTimer));
+portraitRegion.addEventListener('focusout',e=>{if(!portraitRegion.contains(e.relatedTarget))portraitSchedule();});
+document.addEventListener('visibilitychange',portraitSchedule);
+document.addEventListener('portraits-updated',()=>{portraitIndex=0;displayPortrait();});
+displayPortrait();portraitSchedule();

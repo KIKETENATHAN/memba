@@ -7,7 +7,7 @@ const root = __dirname;
 const dashboard = require('./dashboard');
 const attempts = new Map();
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.js':'text/javascript; charset=utf-8','.jpg':'image/jpeg','.webp':'image/webp','.png':'image/png','.svg':'image/svg+xml','.pdf':'application/pdf'};
-const allowed = new Set(['index.html','manifesto.html','styles.css','script.js','navigation.js','cms.js','admin.html','admin.js','admin.css']);
+const allowed = new Set(['index.html','manifesto.html','styles.css','script.js','navigation.js','cms.js','admin.html','admin.js','admin.css','admin-refined.css']);
 function json(res,status,value) { res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(value)); }
 async function body(req) {
   let value = '';
