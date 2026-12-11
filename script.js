@@ -107,12 +107,11 @@ const volunteerTrigger = document.querySelector('.volunteer-trigger');
 volunteerTrigger.addEventListener('click', () => volunteerModal.showModal());
 document.querySelector('.volunteer-close').addEventListener('click', () => volunteerModal.close());
 volunteerModal.addEventListener('close', () => volunteerTrigger.focus());
-document.querySelector('#volunteer-form').addEventListener('submit', event => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  if (!form.reportValidity()) return;
-  const fields = new FormData(form);
-  const body = ['Name: ' + fields.get('name'), 'Phone: ' + fields.get('phone'), 'Ward: ' + fields.get('ward'), 'How I would like to help: ' + fields.get('help'), '', 'I consent to being contacted by the campaign about volunteering.'].join('\n');
-  window.location.href = 'mailto:imemba05@gmail.com?subject=Volunteer%20with%20Memba&body=' + encodeURIComponent(body);
-  document.querySelector('#volunteer-status').textContent = 'Please review and send the email in your email app to complete your submission.';
+
+document.querySelector('#volunteer-form').addEventListener('submit', async event => {
+ event.preventDefault();const form=event.currentTarget;if(!form.reportValidity())return;
+ const submit=form.querySelector('[type=submit]');submit.disabled=true;
+ try{const values=new FormData(form);const response=await fetch('/api/volunteers',{method:'POST',headers:{'Content-Type':'application/json','X-Admin-Request':'1'},body:JSON.stringify({...Object.fromEntries(values),consent:form.querySelector('[type=checkbox]').checked})});
+ if(!response.ok)throw Error('Submission unavailable. Please try again or contact the campaign.');form.reset();document.querySelector('#volunteer-status').textContent='Thank you. Your volunteer details have been received.';
+ }catch(e){document.querySelector('#volunteer-status').textContent=e.message;}finally{submit.disabled=false;}
 });

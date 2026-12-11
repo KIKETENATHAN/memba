@@ -1,0 +1,18 @@
+Admin console
+=============
+Requires Node.js 24 or newer. Run npm start, then open http://localhost:3000/admin.
+Before signing in, set ADMIN_PASSWORD (at least 12 characters) in your shell and run npm run admin:setup. Remove that environment variable after setup. Running setup again resets the password and all sessions.
+No default password is shipped.
+
+The database is created automatically at data/website.sqlite and is excluded from Git. Back up the whole data directory while the server is stopped. DATA_DIR can point to a persistent disk.
+The console manages plain text on the home and manifesto pages. It preserves images, page structure, navigation and payment controls. It does not enable STK payments.
+Authentication uses salted scrypt password hashes, expiring HttpOnly sessions, same-origin write checks and login throttling. Use HTTPS, NODE_ENV=production, and a reverse proxy on production servers. Set HOST only when intentionally exposing the server.
+
+GitHub Pages remains a static preview. It cannot run Node.js or SQLite. Database edits appear only on the server hosting this application; they do not automatically change the GitHub Pages copy.
+
+Dashboard additions:
+- Photos: upload PNG/JPEG/WebP up to 5 MB, or use a public HTTPS photo URL. Files stay under DATA_DIR/uploads; back up uploads with the database.
+- Videos: add public HTTPS video links. Videos are linked rather than uploaded.
+- Volunteers: consented form submissions are saved to SQLite. Update follow-up status in the dashboard. Existing email submissions and static GitHub Pages submissions are not imported.
+- Payments: read-only records, currently empty until a verified payment provider integration is implemented. No STK requests are sent.
+- Uploaded media appears in the latest photos/videos section on the Node-hosted public pages.
