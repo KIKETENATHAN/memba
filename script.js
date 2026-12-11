@@ -128,9 +128,7 @@ function displayPortrait(){
 function portraitSchedule(){clearInterval(portraitTimer);if(!portraitPaused&&!document.hidden)portraitTimer=setInterval(()=>{portraitIndex++;displayPortrait();},5000);}
 portraitRegion.querySelector('[data-portrait="previous"]').onclick=()=>{portraitIndex--;displayPortrait();portraitSchedule();};
 portraitRegion.querySelector('[data-portrait="next"]').onclick=()=>{portraitIndex++;displayPortrait();portraitSchedule();};
-const portraitPause=portraitRegion.querySelector('[data-portrait="pause"]');
-portraitPause.textContent=portraitPaused?'Play':'Pause';
-portraitPause.onclick=()=>{portraitPaused=!portraitPaused;portraitPause.textContent=portraitPaused?'Play':'Pause';portraitSchedule();};
+
 portraitRegion.addEventListener('focusin',()=>clearInterval(portraitTimer));
 portraitRegion.addEventListener('focusout',e=>{if(!portraitRegion.contains(e.relatedTarget))portraitSchedule();});
 document.addEventListener('visibilitychange',portraitSchedule);
