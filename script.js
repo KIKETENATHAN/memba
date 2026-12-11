@@ -93,3 +93,26 @@ involvementModal.addEventListener('close', () => {
   paymentForm.hidden = true;
   paymentOptions.hidden = false;
 });
+
+const electionDate = Date.parse('2027-08-10T00:00:00+03:00');
+function updateElectionCountdown() {
+  const remaining = Math.max(0, Math.floor((electionDate - Date.now()) / 1000));
+  const values = { days: Math.floor(remaining / 86400), hours: Math.floor(remaining / 3600) % 24, minutes: Math.floor(remaining / 60) % 60, seconds: remaining % 60 };
+  Object.entries(values).forEach(([key, value]) => { document.querySelector('[data-count="' + key + '"]').textContent = String(value).padStart(2, '0'); });
+}
+updateElectionCountdown();
+setInterval(updateElectionCountdown, 1000);
+const volunteerModal = document.querySelector('#volunteer-modal');
+const volunteerTrigger = document.querySelector('.volunteer-trigger');
+volunteerTrigger.addEventListener('click', () => volunteerModal.showModal());
+document.querySelector('.volunteer-close').addEventListener('click', () => volunteerModal.close());
+volunteerModal.addEventListener('close', () => volunteerTrigger.focus());
+document.querySelector('#volunteer-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const form = event.currentTarget;
+  if (!form.reportValidity()) return;
+  const fields = new FormData(form);
+  const body = ['Name: ' + fields.get('name'), 'Phone: ' + fields.get('phone'), 'Ward: ' + fields.get('ward'), 'How I would like to help: ' + fields.get('help'), '', 'I consent to being contacted by the campaign about volunteering.'].join('\n');
+  window.location.href = 'mailto:imemba05@gmail.com?subject=Volunteer%20with%20Memba&body=' + encodeURIComponent(body);
+  document.querySelector('#volunteer-status').textContent = 'Please review and send the email in your email app to complete your submission.';
+});
